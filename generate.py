@@ -7,18 +7,35 @@ from fontTools.pens.transformPen import TransformPen
 USER = "Amir2417"
 ROLES = ["Software Engineer at AppDevs", "I build web apps with Laravel"]
 CITY = "Dhaka, Bangladesh"
-ABOUT = ["Software engineer at AppDevs in Dhaka, Bangladesh. I work across the stack, with PHP and",
-         "Laravel on the backend and Vue.js or React in the browser. I also design in Illustrator",
-         "and Photoshop."]
-CY, VI, AM, WH, MU, BG = "#37d3ff", "#8b6cff", "#ffb65c", "#f2f5ff", "#a9b4d0", "#0d1126"
-# icon, label, icon colour, group colour, position around the chip
-TOOLS = [("html5", "HTML5", "#e34f26", VI, -285, -160), ("css3", "CSS3", "#1572b6", VI, -95, -170),
-         ("vuedotjs", "Vue.js", "#2a9d68", VI, 95, -170), ("react", "React", "#1493b8", VI, 285, -160),
-         ("sass", "Sass", "#c9518c", VI, -350, -20), ("tailwindcss", "Tailwind CSS", "#0d9db5", VI, -205, -20),
-         ("laravel", "Laravel", "#ff2d20", CY, 205, -20), ("php", "PHP", "#5a62b0", CY, 350, -20),
-         ("bootstrap", "Bootstrap", "#7a3fd0", VI, -300, 130), ("adobeillustrator", "Illustrator", "#d97a00", AM, -150, 150),
-         ("adobephotoshop", "Photoshop", "#1b7fd0", AM, 0, 160), ("mongodb", "MongoDB", "#3a9438", CY, 150, 150),
-         ("mysql", "MySQL", "#2c6f9e", CY, 300, 130)]
+ABOUT = """Software engineer with 3+ years of building production web apps, REST APIs and admin dashboards in Laravel.
+I have shipped 10+ commercial SaaS products, including remittance, digital wallet, contactless payment and parking booking platforms.
+I also work with Claude, prompts and agent harnesses."""
+EXPERIENCE = [("Software Engineer, Laravel", "AppDevs", "Jun 2023 to present"),
+              ("Junior Software Engineer", "AmaderCode Lab", "Feb 2023 to May 2023"),
+              ("Computer Science and Engineering", "Bachelor's degree, IUBAT", "")]
+CY, VI, AM, GR, PK, WH, MU, BG = "#37d3ff", "#8b6cff", "#ffb65c", "#3fe0a5", "#ff7fb0", "#f2f5ff", "#a9b4d0", "#0d1126"
+# icon (or short text), label, icon colour, group colour, position around the chip
+TOOLS = [("html5", "HTML5", "#e34f26", VI, -340, -222), ("css3", "CSS3", "#1572b6", VI, -170, -232),
+         ("javascript", "JavaScript", "#c9a800", VI, 0, -238), ("vuedotjs", "Vue.js", "#2a9d68", VI, 170, -232),
+         ("react", "React", "#1493b8", VI, 340, -222), ("tailwindcss", "Tailwind CSS", "#0d9db5", VI, -290, -112),
+         ("bootstrap", "Bootstrap", "#7a3fd0", VI, -135, -122), ("sass", "Sass", "#c9518c", VI, 135, -122),
+         ("jquery", "jQuery", "#0769ad", VI, 290, -112), ("claude", "Claude", "#d97757", GR, -350, 0),
+         ("prompt", "Prompts", "#12805a", GR, -205, 0), ("laravel", "Laravel", "#ff2d20", CY, 205, 0),
+         ("php", "PHP", "#5a62b0", CY, 350, 0), ("harness", "Agent harness", "#12805a", GR, -290, 112),
+         ("git", "Git", "#f05032", PK, -135, 122), ("mysql", "MySQL", "#2c6f9e", CY, 135, 122),
+         ("mongodb", "MongoDB", "#3a9438", CY, 290, 112), ("adobeillustrator", "Illustrator", "#d97a00", AM, -340, 222),
+         ("adobephotoshop", "Photoshop", "#1b7fd0", AM, -170, 232), ("postman", "Postman", "#ff6c37", PK, 0, 238),
+         ("database", "SQL Server", "#b3282d", CY, 170, 232),
+         ("composer", "Composer", "#885630", PK, 340, 222)]
+GROUPS = [("Frontend", VI), ("Backend", CY), ("AI", GR), ("Tools", PK), ("Design", AM)]
+PAYMENTS = [("stripe", "Stripe", "#635bff"), ("paypal", "PayPal", "#003087"), ("FW", "Flutterwave", "#e08a00"),
+            ("razorpay", "Razorpay", "#0c5fe0"), ("SSL", "SSLCommerz", "#1f5fae"), ("bK", "bKash", "#d8126a"),
+            ("PS", "Paystack", "#0a87ab"), ("aP", "aamarPay", "#2f8f3e"), ("AN", "Authorize.Net", "#24507a"),
+            ("Tap", "Tap Payment", "#3b3f46")]
+# small icons drawn here because simple-icons has none for them
+OWN = {"prompt": "M2 3h20v18H2zM4 5v14h16V5zM6 8l1.5-1.5L13 12l-5.5 5.5L6 16l4-4zM13 15h5v2h-5z",
+       "harness": "M9 1h6v6h-2v3h7v5h2v6h-6v-6h2v-3H6v3h2v6H2v-6h2v-5h7V7H9z",
+       "database": "M12 1c5 0 9 1.5 9 3.5S17 8 12 8 3 6.5 3 4.5 7 1 12 1zM3 7.5C5 9.3 8.500 10 12 10s7-.7 9-2.5V12c0 2-4 3.5-9 3.5S3 14 3 12zM3 15c2 1.8 5.5 2.5 9 2.5s7-.7 9-2.5v4.5c0 2-4 3.5-9 3.5s-9-1.5-9-3.5z"}
 FONTS = {}
 
 
@@ -47,7 +64,7 @@ def text(w, s, x, y, t, fill, mid=False, ls=0):
 
 
 def icon(n):
-    return re.search(r' d="([^"]+)"', open(f"node_modules/simple-icons/icons/{n}.svg").read())[1]
+    return OWN.get(n) or re.search(r' d="([^"]+)"', open(f"node_modules/simple-icons/icons/{n}.svg").read())[1]
 
 
 def rect(x, y, w, h, f, r=0, e="", kids=""):
@@ -155,7 +172,7 @@ def button(n, ic, label):
     save(n, 150, 46, label, b + text(600, 15, 50, 28, label, WH))
 
 
-OX, OY = 423, 246
+OX = 423
 
 
 def iso(x, y, z=0):
@@ -172,32 +189,82 @@ def box(x, y, s, h, top, left, right, edge):
     return poly([t[3], t[2], g[2], g[3]], left) + poly([t[1], t[2], g[2], g[1]], right) + poly(t, top, f'stroke="{edge}" stroke-width="1.5"')
 
 
-def tech():
-    b = "<defs>" + glow("g", "#3a45c8", .5) + '<clipPath id="c"><rect width="846" height="500" rx="16"/></clipPath></defs><g clip-path="url(#c)">' + rect(0, 0, 846, 500, BG)
-    b += f'<ellipse cx="{OX}" cy="{OY}" rx="430" ry="240" fill="url(#g)"/>'
-    lines = [(iso(*p), iso(*q)) for i in range(-480, 481, 30) for p, q in (((i, -480), (i, 480)), ((-480, i), (480, i)))]
+def board(name, tools, chip, oy, height, title, extra):
+    """A chip in the middle, wired to one tile per tool."""
+    global OY
+    OY = oy
+    b = "<defs>" + glow("g", "#3a45c8", .5) + f'<clipPath id="c"><rect width="846" height="{height}" rx="16"/></clipPath></defs><g clip-path="url(#c)">' + rect(0, 0, 846, height, BG)
+    b += f'<ellipse cx="{OX}" cy="{OY}" rx="430" ry="{height * .48:.0f}" fill="url(#g)"/>'
+    lines = [(iso(*p), iso(*q)) for i in range(-600, 601, 30) for p, q in (((i, -600), (i, 600)), ((-600, i), (600, i)))]
     b += path("".join(f"M{p[0]:.0f} {p[1]:.0f}L{q[0]:.0f} {q[1]:.0f}" for p, q in lines), "none", 'stroke="#6c7cf0" stroke-opacity=".12"')
-    wires = dots = ""
-    tiles = []
-    for i, (n, label, c, edge, sx, sy) in enumerate(TOOLS):
+    wires = dots = back = front = ""
+    for i, (n, label, c, edge, sx, sy) in enumerate(tools):
         x, y = sx / 1.732 + sy, sy - sx / 1.732
         bend = (x, 0) if abs(x) >= abs(y) else (0, y)
         d = "M" + "L".join(f"{u:.1f} {v:.1f}" for u, v in (iso(0, 0), iso(*bend), iso(x, y)))
         wires += path(d, "none", f'stroke="{edge}" stroke-opacity=".5" stroke-width="2"')
         for g in (0, -2):
             dots += f'<g><circle r="4" fill="{edge}"/><circle r="1.8" fill="#fff"/><animateMotion path="{d}" dur="4s" begin="{g - i * .31:.2f}s" repeatCount="indefinite"/></g>'
-        ix, iy = iso(x - 16.7, y - 16.7, 8)
         t = poly(square(x, y, 54), "#050818", 'fill-opacity=".45"') + "<g>" + bob(-8, -i * .31) + box(x, y, 54, 8, "#f4f6ff", "#b9c4e8", "#8793c6", edge)
-        t += path(icon(n), c, f'transform="matrix(1.208 .698 -1.208 .698 {ix:.1f} {iy:.1f})"') + "</g>"
+        if n in OWN or n.islower():
+            ix, iy = iso(x - 16.7, y - 16.7, 8)
+            t += path(icon(n), c, f'fill-rule="evenodd" transform="matrix(1.208 .698 -1.208 .698 {ix:.1f} {iy:.1f})"') + "</g>"
+        else:
+            ix, iy = iso(x, y, 8)
+            t += f'<g transform="matrix(.866 .5 -.866 .5 {ix:.1f} {iy:.1f})">' + text(800, 21, 0, 7.5, n, c, True) + "</g></g>"
         w = width(600, 14, label) + 16
-        tiles.append(t + rect(round(OX + sx - w / 2, 1), OY + sy + 32, round(w, 1), 22, BG, 6, 'fill-opacity=".85"') + text(600, 14, OX + sx, OY + sy + 48, label, "#e8edff", True))
-    b += wires + dots + "".join(tiles[:8]) + box(0, 0, 128, 16, "#1b2357", "#121840", "#0c1030", CY)
+        t += rect(round(OX + sx - w / 2, 1), OY + sy + 32, round(w, 1), 22, BG, 6, 'fill-opacity=".85"') + text(600, 14, OX + sx, OY + sy + 48, label, "#e8edff", True)
+        back, front = (back + t, front) if sy <= 0 else (back, front + t)
+    b += wires + dots + back + box(0, 0, 128, 16, "#1b2357", "#121840", "#0c1030", CY)
     for e, c in enumerate((CY, VI, CY)):
-        b += poly(square(0, 0, 104 - e * 20, 17), "none", f'stroke="{c}" stroke-width="2"', anim("opacity", ".2;1;.2", 2, -e * .5))
-    b += f'<g transform="matrix(.866 .5 -.866 .5 {OX} {OY - 17})">' + text(800, 20, 0, 7, "Amir", "#fff", True) + "</g>" + "".join(tiles[8:])
-    for i, (l, c) in enumerate((("Frontend", VI), ("Backend", CY), ("Design", AM))):
-        b += f'<circle cx="{306 + i * 104}" cy="478" r="5" fill="{c}"/>' + text(600, 14, 318 + i * 104, 483, l, "#cdd6f0")
-    save("tech", 846, 500, "Tools: " + ", ".join(t[1] for t in TOOLS), b + "</g>")
+        b += poly(square(0, 0, 104 - e * 14, 17), "none", f'stroke="{c}" stroke-width="2"', anim("opacity", ".2;1;.2", 2, -e * .5))
+    b += f'<g transform="matrix(.866 .5 -.866 .5 {OX} {OY - 17})">' + text(800, 20, 0, 7, chip, "#fff", True) + "</g>" + front + extra
+    save(name, 846, height, title, b + "</g>")
+
+
+def tech():
+    x, b = 423 - sum(width(600, 14, l) + 40 for l, _ in GROUPS) / 2 + 12, ""
+    for l, c in GROUPS:
+        b += f'<circle cx="{x:.1f}" cy="618" r="5" fill="{c}"/>' + text(600, 14, x + 12, 623, l, "#cdd6f0")
+        x += width(600, 14, l) + 40
+    board("tech", TOOLS, "Amir", 306, 642, "Tools: " + ", ".join(t[1] for t in TOOLS), b)
+
+
+def mark(n, c, x, y, s):
+    """Gateway icon, or its short name, centred on x, y."""
+    if n.islower():
+        return path(icon(n), c, f'transform="translate({x - s / 2:.1f} {y - s / 2:.1f}) scale({s / 24:.3f})"')
+    return text(800, s * .72, x, y + s * .26, n, c, True)
+
+
+def during(i, a, b, lo=0, hi=1):
+    """Opacity animation: visible from a to b seconds inside gateway i's two-second turn."""
+    n = len(PAYMENTS) * 2
+    p = [(0, lo), (i * 2 + a, lo), (i * 2 + a + .15, hi), (i * 2 + b - .15, hi), (i * 2 + b, lo), (n, lo)]
+    return anim("opacity", ";".join(str(v) for _, v in p), n, 0, ";".join(f"{t / n:.4f}" for t, _ in p))
+
+
+def payments():
+    n = len(PAYMENTS) * 2
+    b = "<defs>" + grad("p", "#1a2358", "#2b1d63") + glow("g", "#4a3ff0", .55) + grad("k", CY, VI, 1, 0) + '<clipPath id="c"><rect width="846" height="410" rx="16"/></clipPath></defs><g clip-path="url(#c)">' + rect(0, 0, 846, 410, BG)
+    b += '<ellipse cx="690" cy="205" rx="300" ry="260" fill="url(#g)"/>'
+    b += text(800, 20, 24, 42, "Payment gateways I have integrated", WH) + text(500, 15, 24, 67, "Checkout, webhook verification and reconciliation", MU)
+    wires = rows = names = ticks = ""
+    for i, (m, label, c) in enumerate(PAYMENTS):
+        x, y = 24 + i % 2 * 254, 92 + i // 2 * 59
+        d = f"M{x + 242} {y + 25}H540C572 {y + 25} 566 205 612 205"
+        wires += path(d, "none", 'stroke="#5566c8" stroke-opacity=".35" stroke-width="1.6"') + path(d, "none", f'stroke="{CY}" stroke-width="2.5" opacity="0"', during(i, .2, 1.95))
+        t = [0, (i * 2 + .4) / n, (i * 2 + 1) / n, 1]
+        wires += f'<g opacity="0">{during(i, .3, 1.05)}<circle r="5" fill="#fff" stroke="{CY}" stroke-width="3"/><animateMotion path="{d}" dur="{n}s" keyPoints="0;0;1;1" keyTimes="{";".join(f"{k:.4f}" for k in t)}" calcMode="linear" repeatCount="indefinite"/></g>'
+        rows += rect(x, y, 242, 50, "#161d3d", 10, 'stroke="#2f3a72" stroke-width="1.5"') + rect(x, y, 242, 50, "#20306b", 10, f'stroke="{CY}" stroke-width="2" opacity="0"', during(i, 0, 1.95))
+        rows += rect(x + 9, y + 8, 48, 34, "#f4f6ff", 7) + mark(m, c, x + 33, y + 25, 22) + text(600, 16, x + 70, y + 31, label, "#eef2ff")
+        names += f'<g opacity="{0 if i else 1}">{during(i, 0, 1.98)}' + rect(634, 164, 52, 36, "#f4f6ff", 7) + mark(m, c, 660, 182, 23) + text(600, 15, 696, 187, label, WH) + "</g>"
+        ticks += f'<g opacity="0">{during(i, 1.05, 1.98)}' + rect(634, 262, 162, 42, "#149b6b", 10) + path("M652 283l6 6 11-12", "none", 'stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"') + text(600, 15, 682, 288, "Verified", "#fff") + "</g>"
+    b += wires + rows + rect(610, 22, 210, 366, "#060919", 28, 'stroke="#6675d8" stroke-width="2"') + rect(619, 31, 192, 348, "url(#p)", 20) + rect(688, 40, 54, 7, "#060919", 3.5)
+    b += text(800, 18, 634, 82, "Checkout", WH) + rect(634, 98, 100, 7, "#5f6db8", 3.5) + rect(634, 113, 66, 7, "#434f92", 3.5) + text(500, 13, 634, 150, "Pay with", MU) + names
+    b += rect(634, 220, 162, 7, "#434f92", 3.5) + rect(634, 235, 120, 7, "#434f92", 3.5) + rect(634, 262, 162, 42, "#3568e8", 10) + text(600, 15, 715, 288, "Pay now", "#fff", True) + ticks
+    b += path("M707 336v-5a8 8 0 0 1 16 0v5", "none", 'stroke="#a9b4d0" stroke-width="2.5"') + rect(703, 336, 24, 18, MU, 4) + rect(678, 368, 74, 4, "#8e9ad6", 2)
+    save("payments", 846, 410, "Payment gateways: " + ", ".join(p[1] for p in PAYMENTS), b + "</g>")
 
 
 def card(h):
@@ -205,7 +272,19 @@ def card(h):
 
 
 def about():
-    save("about", 846, 146, "About me: " + " ".join(ABOUT), card(146) + text(800, 20, 24, 40, "About me", WH) + "".join(text(500, 16.5, 24, 72 + i * 26, l, "#cdd6f0") for i, l in enumerate(ABOUT)))
+    b, y = card(262) + text(800, 20, 24, 40, "About me", WH) + text(800, 20, 556, 40, "Experience", WH) + rect(528, 24, 1.5, 214, "#2c3566"), 72
+    for para in ABOUT.split("\n"):
+        line = ""
+        for word in para.split() + [None]:
+            if word and width(500, 16, f"{line} {word}") <= 474:
+                line = f"{line} {word}".strip()
+                continue
+            b += text(500, 16, 24, y, line, "#cdd6f0")
+            y, line = y + 24, word
+        y += 8
+    for i, (role, place, when) in enumerate(EXPERIENCE):
+        b += text(600, 16, 556, 74 + i * 72, role, "#e8edff") + text(600, 14.5, 556, 95 + i * 72, place, CY) + (text(500, 13.5, 556, 115 + i * 72, when, MU) if when else "")
+    save("about", 846, 262, "About me: " + " ".join(ABOUT.split()), b)
 
 
 def query(q):
@@ -258,5 +337,6 @@ if __name__ == "__main__":
     button("facebook", "facebook", "Facebook")
     button("email", "gmail", "Email me")
     tech()
+    payments()
     about()
     stats(contributions())
