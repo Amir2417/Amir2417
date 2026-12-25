@@ -10,4 +10,6 @@
 
 <img src="assets/about.svg" width="100%" alt="Software engineer with 3+ years of building production web apps, REST APIs and admin dashboards in Laravel. Shipped 10+ commercial SaaS products. Software Engineer at AppDevs since June 2023, previously Junior Software Engineer at AmaderCode Lab. Bachelor's degree in Computer Science and Engineering, IUBAT.">
 
-<img src="assets/stats.svg" width="100%" alt="GitHub contributions, current streak, longest streak and weekly activity">
+<img src="assets/projects.svg" width="100%" alt="Projects: ParkToll, airport parking booking. NFCPay, contactless payments. Remitium, cross-border remittance and wallet. XRemit Pro, secure remittance transfers. AdCrypto, crypto buy and sell platform.">
+
+<img src="assets/stats.svg" width="100%" alt="GitHub contributions, current streak, longest streak and a 3D graph of daily activity">
