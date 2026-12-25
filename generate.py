@@ -32,6 +32,12 @@ PAYMENTS = [("stripe", "Stripe", "#635bff"), ("paypal", "PayPal", "#003087"), ("
             ("razorpay", "Razorpay", "#0c5fe0"), ("SSL", "SSLCommerz", "#1f5fae"), ("bK", "bKash", "#d8126a"),
             ("PS", "Paystack", "#0a87ab"), ("aP", "aamarPay", "#2f8f3e"), ("AN", "Authorize.Net", "#24507a"),
             ("Tap", "Tap Payment", "#3b3f46")]
+# picture, name, description, colour, x, y, width, height
+PROJECTS = [("parking", "ParkToll", "Airport parking booking with admin, vendor and customer panels, dynamic pricing and bookings from 5 external providers.", CY, 0, 42, 556, 232),
+            ("nfc", "NFCPay", "Contactless payments, saved cards and peer-to-peer transfers.", VI, 572, 42, 274, 232),
+            ("globe", "Remitium", "Cross-border remittance and wallet with virtual cards and KYC.", GR, 0, 290, 271, 236),
+            ("send", "XRemit Pro", "Secure remittance transfers with multi-gateway payments.", PK, 287, 290, 272, 236),
+            ("chart", "AdCrypto", "Crypto buy and sell platform with wallets and order handling.", AM, 575, 290, 271, 236)]
 # small icons drawn here because simple-icons has none for them
 OWN = {"prompt": "M2 3h20v18H2zM4 5v14h16V5zM6 8l1.5-1.5L13 12l-5.5 5.5L6 16l4-4zM13 15h5v2h-5z",
        "harness": "M9 1h6v6h-2v3h7v5h2v6h-6v-6h2v-3H6v3h2v6H2v-6h2v-5h7V7H9z",
@@ -267,6 +273,59 @@ def payments():
     save("payments", 846, 410, "Payment gateways: " + ", ".join(p[1] for p in PAYMENTS), b + "</g>")
 
 
+def blend(a, b, t):
+    return "#" + "".join(f"{round(int(a[i:i + 2], 16) * (1 - t) + int(b[i:i + 2], 16) * t):02x}" for i in (1, 3, 5))
+
+
+def wrap(w, s, t, room):
+    lines = [""]
+    for word in t.split():
+        if width(w, s, f"{lines[-1]} {word}") > room:
+            lines.append("")
+        lines[-1] = f"{lines[-1]} {word}".strip()
+    return lines
+
+
+def art(kind, c):
+    """Small looping picture for a project card, drawn on a 180 x 120 area."""
+    soft, line = f'fill="none" stroke="{c}" stroke-opacity=".35" stroke-width="1.6"', f'stroke="{c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"'
+    if kind == "parking":
+        b = "".join(path(f"M{20 + i * 52} 14v44M{20 + i * 52} 106v30", "none", f'stroke="{c}" stroke-opacity=".6" stroke-width="2"') for i in range(6))
+        car = lambda x, y, f: rect(x, y, 30, 46, f, 9) + rect(x + 5, y + 10, 20, 9, "#0b1024", 3) + rect(x + 6, y + 34, 18, 6, "#0b1024", 2)
+        b += car(31, 10, "#5f6db8") + car(83, 10, "#8b6cff") + car(239, 10, "#5f6db8")
+        go = '<animateTransform attributeName="transform" type="translate" values="-60 78;135 78;135 78;135 0;135 0;-60 78" keyTimes="0;.35;.4;.6;.97;1" dur="8s" repeatCount="indefinite"/>'
+        return b + path("M0 82h280", "none", 'stroke="#a9b4d0" stroke-opacity=".4" stroke-width="2" stroke-dasharray="9 9"') + f'<g transform="translate(135 0)">{go}{car(0, 10, CY)}</g>' + rect(187, 4, 46, 58, "none", 8, f'stroke="{GR}" stroke-width="2"', anim("opacity", "0;0;1;1;0", 8, 0, "0;.58;.62;.97;1"))
+    if kind == "globe":
+        b = f'<circle cx="90" cy="60" r="46" {soft}/><ellipse cx="90" cy="60" rx="46" ry="16" {soft}/><ellipse cx="90" cy="60" rx="18" ry="46" {soft}/>' + path("M44 60h92", "none", f'stroke="{c}" stroke-opacity=".35"')
+        for i, d in enumerate(("M52 74Q80 0 128 48", "M128 48Q150 100 74 92", "M74 92Q20 90 52 74")):
+            b += path(d, "none", line + ' stroke-opacity=".75" stroke-dasharray="4 6"') + f'<circle r="4.5" fill="#fff"><animateMotion path="{d}" dur="4s" begin="{-i * 1.3}s" repeatCount="indefinite"/></circle>'
+        return b + "".join(f'<circle cx="{x}" cy="{y}" r="5" fill="{c}"/>' for x, y in ((52, 74), (128, 48), (74, 92)))
+    if kind == "nfc":
+        b = rect(36, 12, 54, 98, "#060919", 11, f'stroke="{c}" stroke-width="2"') + rect(44, 38, 38, 26, c, 5, 'opacity=".85"') + rect(44, 72, 38, 5, "#434f92", 2.5) + rect(44, 83, 24, 5, "#434f92", 2.5) + rect(55, 18, 16, 4, "#434f92", 2)
+        b += "".join(path(f"M{102 + i * 13} {48 - i * 9}q{9 + i * 3} {13 + i * 9} 0 {26 + i * 18}", "none", line, anim("opacity", ".15;1;.15", 2, i * .3 - 2)) for i in range(3))
+        return b + rect(148, 34, 26, 54, "#1d2750", 6, f'stroke="{c}" stroke-width="2"') + rect(153, 41, 16, 12, GR, 2, "", anim("opacity", ".2;1;.2", 2, -.6))
+    if kind == "send":
+        d = "M22 88C60 20 110 120 158 30"
+        plane = path("M-13-10L15 0L-13 10L-7 0Z", "#fff")
+        return path(d, "none", soft.replace('fill="none" ', "") + ' stroke-dasharray="4 6"') + f'<circle cx="22" cy="88" r="10" {soft}/><circle cx="22" cy="88" r="4.5" fill="{c}"/><circle cx="158" cy="30" r="10" {soft}/><circle cx="158" cy="30" r="4.5" fill="{GR}"/><g>{plane}<animateMotion path="{d}" dur="4s" rotate="auto" repeatCount="indefinite"/></g>'
+    bars = ((34, 62, 30, 0), (54, 50, 34, 1), (74, 56, 26, 0), (94, 36, 38, 1), (114, 42, 24, 0), (134, 22, 36, 1), (154, 14, 30, 1))
+    b = path("M20 104h148", "none", 'stroke="#434f92" stroke-width="2"')
+    for i, (x, y, h, up) in enumerate(bars):
+        k = GR if up else PK
+        b += "<g>" + bob(-4 if up else 4, -i * .5) + path(f"M{x} {y - 9}v{h + 18}", "none", f'stroke="{k}" stroke-width="1.6"') + rect(x - 5, y, 10, h, k, 2) + "</g>"
+    return b
+
+
+def projects():
+    b = "<defs>" + "".join(f'<clipPath id="p{i}"><rect width="{w}" height="{h}" rx="14"/></clipPath>' for i, (*_, w, h) in enumerate(PROJECTS)) + "</defs>" + text(800, 22, 0, 24, "Projects", WH)
+    for i, (kind, name, info, c, x, y, w, h) in enumerate(PROJECTS):
+        b += f'<g transform="translate({x} {y})">' + f'<g clip-path="url(#p{i})">' + rect(0, 0, w, h, "#12172e") + glow(f"g{i}", c, .3) + f'<ellipse cx="{w * .7:.0f}" cy="20" rx="{w * .6:.0f}" ry="150" fill="url(#g{i})"/>'
+        b += f'<g transform="translate({w - 300 if w > 400 else (w - 180) / 2} {46 if w > 400 else 14})">{art(kind, c)}</g></g>' + rect(.75, .75, w - 1.5, h - 1.5, "none", 14, 'stroke="#2c3566" stroke-width="1.5"')
+        room, ty = (210, 52) if w > 400 else (w - 40, 162)
+        b += text(800, 21 if w > 400 else 18, 20, ty, name, WH) + "".join(text(500, 14, 20, ty + 26 + j * 20, l, "#c3cce8") for j, l in enumerate(wrap(500, 14, info, room))) + "</g>"
+    save("projects", 846, 526, "Projects: " + ". ".join(f"{p[1]}: {p[2]}" for p in PROJECTS), b)
+
+
 def card(h):
     return rect(.75, .75, 844.5, h - 1.5, "#12172e", 14, 'stroke="#2c3566" stroke-width="1.5"')
 
@@ -314,21 +373,34 @@ def stats(days):
     now = next((i for i, c in enumerate(reversed(seq)) if not c), len(seq))
     last = max(days)
     start = last - dt.timedelta(days=(last.weekday() + 1) % 7 + 25 * 7)
-    weeks = [sum(days.get(start + dt.timedelta(days=w * 7 + i), 0) for i in range(7)) for w in range(26)]
     first = next((d.year for d, c in days.items() if c), last.year)
     plural = lambda n: f"{n} day" + ("" if n == 1 else "s")
-    b = "<defs>" + grad("b", CY, VI, 0) + "</defs>" + card(270)
-    for x, v, l in ((24, f"{sum(days.values()):,}", f"contributions since {first}"), (330, plural(now), "current streak"), (560, plural(best), "longest streak")):
-        b += text(800, 30, x, 58, v, WH) + text(500, 14, x, 82, l, MU)
-    step, month = 798 / 26, None
-    for i, n in enumerate(weeks):
-        h, x, k = max(4, math.sqrt(n / max(weeks + [1])) * 112), 24 + i * step, f"0;{.06 + i * .006:.3f};.95;1"
-        b += rect(round(x, 1), round(230 - h, 1), round(step - 7, 1), round(h, 1), "url(#b)", 4, "", anim("height", f"4;{h:.1f};{h:.1f};4", 8, 0, k) + anim("y", f"226;{230 - h:.1f};{230 - h:.1f};226", 8, 0, k))
-        m = (start + dt.timedelta(weeks=i)).strftime("%b")
+    top = max([1] + [c for d, c in days.items() if d >= start])
+    b = "<defs>" + glow("g", "#3a45c8", .5) + '<clipPath id="c"><rect width="846" height="400" rx="16"/></clipPath></defs><g clip-path="url(#c)">' + rect(0, 0, 846, 400, BG)
+    b += '<ellipse cx="423" cy="220" rx="430" ry="200" fill="url(#g)"/>'
+    at = lambda x, y, z: (200 + (x - y) * 1.08, 84 + (x + y) * .4 - z)
+    cells = sorted((w + d, w, d) for w in range(26) for d in range(7) if start + dt.timedelta(days=w * 7 + d) <= last)
+    for _, w, d in cells:
+        n = days.get(start + dt.timedelta(days=w * 7 + d), 0)
+        x, y, h = w * 19, d * 19, 7 + math.sqrt(n / top) * 88 if n else 3
+        c = blend("#2f62d8", CY, min(1, n / 8)) if n <= 8 else blend(CY, VI, min(1, (n - 8) / 30))
+        c = c if n else "#222b4a"
+        t = [at(x, y, h), at(x + 15, y, h), at(x + 15, y + 15, h), at(x, y + 15, h)]
+        g = [at(x, y, 0), at(x + 15, y, 0), at(x + 15, y + 15, 0), at(x, y + 15, 0)]
+        b += poly([t[3], t[2], g[2], g[3]], blend(c, "#000000", .35)) + poly([t[1], t[2], g[2], g[1]], blend(c, "#000000", .55)) + poly(t, blend(c, "#ffffff", .15) if n else c)
+        if n >= top * .4:
+            cx, cy = (t[0][0] + t[2][0]) / 2, (t[0][1] + t[2][1]) / 2
+            b += f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="3" fill="none" stroke="#fff" stroke-width="1.5">{anim("r", "2;17", 4, -(n % 4))}{anim("opacity", ".9;0", 4, -(n % 4))}</circle>'
+    month = None
+    for w in range(26):
+        m = (start + dt.timedelta(weeks=w)).strftime("%b")
         if month and m != month:
-            b += text(500, 12.5, x, 252, m, MU)
+            x, y = at(w * 19 + 8, 7 * 19 + 14, 0)
+            b += text(500, 13, x - 14, y + 8, m, MU, True)
         month = m
-    save("stats", 846, 270, f"{sum(days.values()):,} contributions, {plural(now)} current streak, {plural(best)} longest streak", b)
+    b += text(800, 38, 560, 62, f"{sum(days.values()):,}", WH) + text(500, 15, 560, 87, f"contributions since {first}", MU)
+    b += text(800, 26, 28, 342, plural(now), WH) + text(500, 14, 28, 366, "current streak", MU) + text(800, 26, 158, 342, plural(best), WH) + text(500, 14, 158, 366, "longest streak", MU)
+    save("stats", 846, 400, f"{sum(days.values()):,} contributions, {plural(now)} current streak, {plural(best)} longest streak", b + "</g>")
 
 
 if __name__ == "__main__":
@@ -338,5 +410,6 @@ if __name__ == "__main__":
     button("email", "gmail", "Email me")
     tech()
     payments()
+    projects()
     about()
     stats(contributions())
